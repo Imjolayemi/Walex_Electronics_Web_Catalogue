@@ -16,8 +16,8 @@ staticfiles/
 coverage_html/
 .DS_Store
 Thumbs.db
-ASSET_SOURCES/
+ASSET_SOURCES.md
 !ASSET_SOURCES/.gitkeep
-VERIFICATION_DOCS/
+VERIFICATION.md/
 !VERIFICATION_DOCS/.gitkeep
 !VERIFICATION_DOCS/**/*
