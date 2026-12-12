@@ -237,7 +237,7 @@ Run the test suite:
 .venv\Scripts\python.exe manage.py test
 ```
 
-See `VERIFICATION.md` for the verification scope and known testing limitations.
+The project has also been tested live while running. This does not certify a production deployment, hosting configuration, TLS setup, or real WhatsApp message delivery; verify those separately in the target environment.
 
 ## Maintenance commands
 

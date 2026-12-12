@@ -18,6 +18,6 @@ coverage_html/
 Thumbs.db
 ASSET_SOURCES.md
 !ASSET_SOURCES/.gitkeep
-VERIFICATION.md/
+VERIFICATION.md
 !VERIFICATION_DOCS/.gitkeep
 !VERIFICATION_DOCS/**/*
