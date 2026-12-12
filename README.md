@@ -306,20 +306,3 @@ Before launch:
 Verify staff authentication, publication privacy, HTTPS redirects, image access, and contact details. Replace demonstration products and illustrations before accepting real enquiries.
 
 SQLite is suitable for local use and a small single-instance deployment. A PostgreSQL database should be considered for heavier writes or multiple application instances, subject to migration and hosting review.
-
-## Demonstration assets
-
-The application can optionally load labelled demonstration products and illustrations. Demonstration content is not verified store inventory and must not be presented as real stock or pricing.
-
-Asset origins and usage are documented in `ASSET_SOURCES.md`.
-
-## Current limitations
-
-- No payments or checkout
-- No shopping cart or order records
-- No automated stock reservations
-- No real-time inventory integration
-- No public customer accounts
-- No customer-submitted enquiry database
-- No hosting or live WhatsApp delivery included
-- SQLite is not recommended for a heavily concurrent, multi-instance deployment
