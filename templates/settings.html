@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Store settings | Walex Electronics{% endblock %}
+
+{% block content %}
+<h1>Store settings</h1>
+
+{% if error %}
+    <div class="error" role="alert">{{ error }}</div>
+{% endif %}
+
+<div class="edit-layout">
+    <section class="panel">
+        <h2>Business details</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="store">
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+                {% include 'field.html' %}
+            {% endfor %}
+
+            <p class="muted">
+                WhatsApp: international digits only, such as 234
+                followed by your number without its leading zero.
+            </p>
+
+            <button class="button" type="submit">
+                Save business details
+            </button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Product categories</h2>
+
+        <p class="muted">
+            Category pictures appear publicly, even without products.
+            Use JPG, PNG or WebP files up to 5 MB.
+        </p>
+
+        <form method="get" action="{% url 'settings' %}">
+            <label for="category-select">Select a product category</label>
+
+            <select id="category-select" name="category" required>
+                <option value="">Choose a category</option>
+
+                {% for category in categories %}
+                    <option
+                        value="{{ category.pk }}"
+                        {% if selected_category.pk == category.pk %}selected{% endif %}
+                    >
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button class="button secondary" type="submit">
+                Load category
+            </button>
+        </form>
+        
+        {% if selected_category %}
+            {% with c=selected_category %}
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="id" value="{{ c.pk }}">
+
+                <label for="cat-{{ c.pk }}">Category name</label>
+                <input
+                    id="cat-{{ c.pk }}"
+                    name="name"
+                    value="{{ c.name }}"
+                    required
+                    maxlength="100"
+                >
+
+                <label for="cat-image-{{ c.pk }}">
+                    Category image
+                </label>
+                <input
+                    type="file"
+                    id="cat-image-{{ c.pk }}"
+                    name="image"
+                    accept="image/jpeg,image/png,image/webp"
+                >
+
+                {% if c.image %}
+                    <p class="muted">
+                        An image is saved. Choose a file to replace it,
+                        or leave this empty to keep it.
+                    </p>
+                {% endif %}
+
+                <button
+                    class="text-button"
+                    type="submit"
+                    name="action"
+                    value="category_save"
+                >
+                    Save
+                </button>
+
+                <button
+                    class="text-button danger"
+                    type="submit"
+                    name="action"
+                    value="category_delete"
+                    data-confirm="Delete this category? Products must be moved out first."
+                >
+                    Delete
+                </button>
+            </form>
+
+            <hr>
+        {# {% endfor %} #}
+
+            {% endwith %}
+        {% else %}
+            <p class="muted">
+                Choose a category above and click Load category to edit it.
+            </p>
+        {% endif %}
+
+        <h3>Add a category</h3>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="category_save">
+
+            <label for="new-category">New category</label>
+            <input
+                id="new-category"
+                name="name"
+                required
+                maxlength="100"
+            >
+
+            <label for="new-category-image">
+                Category image (optional)
+            </label>
+            <input
+                type="file"
+                id="new-category-image"
+                name="image"
+                accept="image/jpeg,image/png,image/webp"
+            >
+
+            <button class="button secondary" type="submit">
+                Add category
+            </button>
+        </form>
+    </section>
+</div>
+{% endblock %}

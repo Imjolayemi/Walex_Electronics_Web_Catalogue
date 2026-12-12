@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% load static %}{% block content %}
+<section class="container retail-hero"><div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> FOR THE WAY YOU LIVE</p><h1>Your home.<br>A little <em>smarter.</em></h1><p class="hero-description">Explore electronics and appliances for better everyday moments. Find your next favourite, then talk to us.</p><div class="hero-actions"><a class="button" href="{% url 'catalogue' %}">Browse products <span aria-hidden="true">↗</span></a><a class="inline-link" href="{% url 'contact' %}">Get in touch</a></div><p class="hero-caption">Explore online. Enquire directly.</p></div><figure class="hero-photo"><img src="{% static 'assets/hero.png' %}" alt="Illustrative arrangement of a refrigerator, washing machine, television and blender" width="1536" height="1024" fetchpriority="high"><figcaption>Home essentials, in focus</figcaption></figure></section>
+
+<section class="container section categories-section">
+    <div class="section-title">
+        <div>    <p class="eyebrow">FIND YOUR EVERYDAY</p><h2>Explore by category</h2></div><a class="inline-link" href="{% url 'catalogue' %}">All products ↗</a></div><div class="category-grid">{% for c in categories %}<a href="{% url 'catalogue' %}?category={{ c.pk }}"><div class="category-image">
+
+            {# {% if c.name == 'Televisions' %} #}
+
+            {% if c.image %}
+                <img src="{% url 'category_image' c.pk %}" alt="" loading="lazy">
+            {% elif c.cover_image_id %}
+
+            <img src="{% url 'media' c.cover_image_id %}" alt="" loading="lazy">
+            
+            {% elif c.name == 'Televisions' %}
+            
+            <img src="{% static 'assets/tv.png' %}" alt="" loading="lazy">{% elif c.name == 'Refrigerators' %}<img src="{% static 'assets/fridge.png' %}" alt="" loading="lazy">{% elif c.name == 'Washing machines' %}<img src="{% static 'assets/washer.png' %}" alt="" loading="lazy">{% elif c.name == 'Air conditioners' %}<img src="{% static 'assets/ac.png' %}" alt="" loading="lazy">{% elif c.name == 'Kitchen appliances' %}<img src="{% static 'assets/blender.png' %}" alt="" loading="lazy">{% elif c.name == 'Accessories' %}<img src="{% static 'assets/accessories.png' %}" alt="" loading="lazy">{% else %}<img src="{% static 'assets/placeholder.svg' %}" alt="" loading="lazy">{% endif %}</div><strong>{{ c.name }}</strong><span aria-hidden="true">↗</span></a>{% endfor %}</div><p class="image-disclosure">Category images are illustrative.</p>
+</section>
+<section class="collection-section"><div class="container section"><div class="section-title"><div><p class="eyebrow">THE WALEX EDIT</p><h2>Take a closer look</h2></div><a class="inline-link" href="{% url 'catalogue' %}">Browse the collection ↗</a></div><div class="product-grid">{% for p in featured %}{% include 'card.html' %}{% empty %}<div class="empty"><h3>New products are on the way.</h3><p>Contact the store to discuss what you need.</p></div>{% endfor %}</div></div></section>
+<section class="container buying-guide"><div><span>01 / DISCOVER</span><h3>Find your fit</h3><p>Browse by category, brand or budget.</p></div><div><span>02 / COMPARE</span><h3>Know the details</h3><p>Explore specifications and availability.</p></div><div><span>03 / CONNECT</span><h3>Ask us anything</h3><p>Enquire with the store before you decide.</p></div></section>
+<section class="container contact-band"><div><p class="eyebrow">A HUMAN TOUCH</p><h2>Let’s find the right one.</h2><p>Questions about a product? Start a conversation with our store.</p></div><a class="button" href="{{ whatsapp }}">Contact the store ↗</a></section>{% endblock %}
